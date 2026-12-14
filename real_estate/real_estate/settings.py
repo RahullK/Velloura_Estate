@@ -76,10 +76,12 @@ TEMPLATES = [
 WSGI_APPLICATION = 'real_estate.wsgi.application'
 
 # Database
+DATABASE_PATH = Path(os.getenv('DATABASE_PATH', BASE_DIR / 'db.sqlite3'))
+DATABASE_PATH.parent.mkdir(parents=True, exist_ok=True)
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': DATABASE_PATH,
     }
 }
 
@@ -118,7 +120,8 @@ USE_TZ = True
 
 
 MEDIA_URL = 'media/'
-MEDIA_ROOT = "/var/data/media"
+MEDIA_ROOT = Path(os.getenv('MEDIA_ROOT', BASE_DIR / 'media'))
+MEDIA_ROOT.mkdir(parents=True, exist_ok=True)
 STATIC_URL = '/static/'
 
 STATICFILES_DIRS = [

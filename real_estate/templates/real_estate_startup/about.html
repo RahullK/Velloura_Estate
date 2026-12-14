@@ -100,11 +100,13 @@
         .btn-primary { background:var(--accent); color:#fff; box-shadow: 0 12px 30px rgba(37,99,235,0.12); }
         .btn-ghost { background:transparent; border:1px solid rgba(20,34,61,0.06); color:var(--text); }
 
-        /* team grid (four cards) */
+        /* Co-founder grid */
         .team-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 26px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            max-width: 900px;
+            margin: 0 auto;
+            gap: 28px;
         }
 
         .team-card {
@@ -115,13 +117,13 @@
             box-shadow: var(--shadow);
             transition: transform 0.28s ease, box-shadow 0.28s ease;
             display: grid;
-            grid-template-rows: auto 1fr;
-            min-height: 520px;
+            grid-template-rows: 360px 1fr;
+            min-height: 620px;
         }
         .team-card:hover { transform: translateY(-12px); box-shadow: 0 40px 110px rgba(20,34,61,0.14); }
 
-        .team-image-wrap { position: relative; width: 100%; min-height: 340px; overflow: hidden; }
-        .team-image-wrap img { width: 100%; height: 100%; min-width:100%; min-height:100%; object-fit: cover; object-position:center; display: block; transition: transform 0.35s ease; }
+        .team-image-wrap { position: relative; width: 100%; height: 360px; overflow: hidden; background: #f3f6fb; }
+        .team-image-wrap img { width: 100%; height: 100%; object-fit: contain; object-position:center; display: block; transition: transform 0.35s ease; }
         .team-card:hover .team-image-wrap img { transform: scale(1.06); }
         .team-image-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,23,42,0) 30%, rgba(15,23,42,0.45) 100%); }
 
@@ -133,15 +135,18 @@
         .team-badge { position:absolute; bottom:16px; left:16px; padding:8px 12px; border-radius:999px; background: rgba(255,255,255,0.92); color:var(--text); font-weight:700; box-shadow:0 12px 26px rgba(15,23,42,0.12); }
 
         @media (max-width: 1100px) {
-            .team-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+            .team-grid { max-width: 760px; }
             .ceo-card { grid-template-columns: 1fr; }
             .ceo-image { height: 360px; }
-            .team-image-wrap { min-height: 300px; }
+            .team-card { grid-template-rows: 320px 1fr; min-height: 580px; }
+            .team-image-wrap { height: 320px; }
         }
         @media (max-width: 680px) {
-            .team-grid { grid-template-columns: 1fr; }
+            .team-grid { grid-template-columns: 1fr; max-width: 420px; }
             .ceo-image { height: 260px; }
-            .team-card { min-height: 480px; }
+            .team-card { grid-template-rows: 280px 1fr; min-height: 540px; }
+            .team-image-wrap { height: 280px; }
+            .team-content { padding: 22px; }
             .container { padding: 32px 16px 60px; }
         }
     </style>
@@ -186,18 +191,18 @@
         <div class="team-grid" aria-label="Leadership team">
             <div class="team-card">
                 <div class="team-image-wrap">
-                    <img src="{% static 'real_estate_startup/Sonali.png' %}" alt="Sarah Williams, Operations Director" />
+                    <img src="{% static 'real_estate_startup/Sonali.png' %}" alt="Sonali, Co-Founder" />
                     <span class="team-badge">Co-Founder</span>
                     <div class="team-image-overlay"></div>
                 </div>
                 <div class="team-content">
                     <h3>Sonali</h3>
                     <span class="team-role">Co-Founder</span>
-                    <p>As a Co-Founder, I am driven by a vision to build a company that stands for trust, innovation, and sustainable growth. My focus is on developing strategic partnerships, identifying new business opportunities, and ensuring every project achieves its maximum potential.I believe that strong relationships, market intelligence, and ethical business practices are the foundation of long-term success. With a commitment to excellence, I work towards creating value for developers, investors, channel partners, and homebuyers while contributing to the company's continued growth and industry leadership.</p>
+                    <p>As a Co-Founder, I am driven by a vision to build a company that stands for trust, innovation, and sustainable growth. My focus is on developing strategic partnerships, identifying new business opportunities, and ensuring every project achieves its maximum potential. I believe that strong relationships, market intelligence, and ethical business practices are the foundation of long-term success. With a commitment to excellence, I work toward creating value for developers, investors, channel partners, and homebuyers while contributing to the company's continued growth and industry leadership.</p>
                 </div>
             </div>
 
-            <div class="team-card">
+            <!-- <div class="team-card">
                 <div class="team-image-wrap">
                     <img src="{% static 'real_estate_startup/Mahaveer.png' %}" alt="Michael Chen, Head of Sales" />
                     <span class="team-badge">Co-Founder</span>
@@ -208,8 +213,8 @@
                     <span class="team-role">Co-Founder</span>
                     <p>With a passion for real estate and a results-oriented mindset, I lead the company's sales strategy and channel partner network. My objective is to create high-performing sales systems that deliver exceptional value to developers while ensuring a seamless experience for every customer.By combining market expertise with a customer-centric approach, I strive to build lasting relationships, drive consistent growth, and establish our company as a trusted name in the real estate industry.</p>
                 </div>
-            </div>
-
+            </div> -->
+<!-- 
             <div class="team-card">
                 <div class="team-image-wrap">
                     <img src="{% static 'real_estate_startup/Vishal.jpeg' %}" alt="Emily Roberts, Client Relations Manager" />
@@ -220,19 +225,19 @@
                     <h3>Vishal</h3>
                     <span class="team-role">Co-Founder</span>
                     <p>As a Co-Founder, I oversee the company's marketing, branding, and business development initiatives. My vision is to position every project with a unique market identity through innovative campaigns, digital excellence, and strategic planning.I believe that a strong brand is built through consistency, creativity, and trust. My focus is on enhancing market presence, generating quality opportunities, and delivering measurable results that create long-term value for our partners and clients.</p>
-                </div>
-            </div>
+                </div> -->
+            <!-- </div> -->
 
             <div class="team-card">
                 <div class="team-image-wrap">
-                    <img src="{% static 'real_estate_startup/Sumit_Bhai.png' %}" alt="Lucas Zhang, Investment Advisor" />
+                    <img src="{% static 'real_estate_startup/Sumit_Bhai.png' %}" alt="Sumit, Co-Founder" />
                     <span class="team-badge">Co-Founder</span>
                     <div class="team-image-overlay"></div>
                 </div>
                 <div class="team-content">
-                    <h3>Sumeet</h3>
+                    <h3>Sumit</h3>
                     <span class="team-role">Co-Founder</span>
-                    <p>I am committed to ensuring operational excellence and delivering an outstanding client experience across every stage of the business. My focus is on streamlining processes, maintaining the highest standards of professionalism, and building long-term relationships founded on trust and transparency.Through efficient execution, attention to detail, and a client-first philosophy, I work to ensure that every partnership reflects our commitment to quality, integrity, and excellence.</p>
+                    <p>I am committed to ensuring operational excellence and delivering an outstanding client experience across every stage of the business. My focus is on streamlining processes, maintaining the highest standards of professionalism, and building long-term relationships founded on trust and transparency. Through efficient execution, attention to detail, and a client-first philosophy, I work to ensure that every partnership reflects our commitment to quality, integrity, and excellence.</p>
                 </div>
             </div>
         </div>

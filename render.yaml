@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: velloura-estate
+    runtime: python
+    rootDir: real_estate
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    preDeployCommand: python manage.py migrate
+    startCommand: gunicorn real_estate.wsgi:application
+    envVars:
+      - key: DATABASE_PATH
+        value: /var/data/db.sqlite3
+      - key: MEDIA_ROOT
+        value: /var/data/media
+      - key: BACKUP_DIR
+        value: /var/data/backups
+      - key: SECRET_KEY
+        generateValue: true
+    disk:
+      name: velloura-data
+      mountPath: /var/data
+      sizeGB: 1

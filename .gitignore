@@ -13,6 +13,8 @@ ENV/
 *.log
 db.sqlite3
 db.sqlite3-journal
+*.sqlite3
+backups/
 
 # Environment variables
 .env
